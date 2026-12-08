@@ -1,0 +1,67 @@
+[
+  {
+    "topic_id": "live_review",
+    "keywords": [
+      "live review",
+      "clases en directo",
+      "sesion",
+      "directo"
+    ],
+    "question": "¿Que es la live review?",
+    "answer": "Son dos sesiones sincronas por sprint en las que se resuelve la practica en directo con el equipo docente. Suelen ser de 19:00 a 21:00."
+  },
+  {
+    "topic_id": "practica_obligatoria",
+    "keywords": [
+      "practica",
+      "entrega",
+      "obligatoria"
+    ],
+    "question": "¿Como se entrega la practica?",
+    "answer": "En un repositorio propio, con las ramas main y develop y una rama por bloque de trabajo. Nunca se sube el .env."
+  },
+  {
+    "topic_id": "api_key",
+    "keywords": [
+      "api key",
+      "clave",
+      "gemini_api_key",
+      "ai studio"
+    ],
+    "question": "Mi clave de Gemini no funciona, ¿que reviso?",
+    "answer": "Que la variable se llame GEMINI_API_KEY, que el .env este en la raiz del proyecto y que hayas llamado a load_dotenv() antes de crear el cliente."
+  },
+  {
+    "topic_id": "entorno_virtual",
+    "keywords": [
+      "venv",
+      "entorno virtual",
+      "requirements",
+      "pip"
+    ],
+    "question": "¿Como monto el entorno virtual?",
+    "answer": "python -m venv .venv, se activa segun el sistema operativo, y despues pip install -r requirements.txt."
+  },
+  {
+    "topic_id": "tokens",
+    "keywords": [
+      "token",
+      "tokens",
+      "coste",
+      "presupuesto"
+    ],
+    "question": "¿Como se cuentan los tokens de una llamada?",
+    "answer": "Con count_tokens antes de enviar, y con usage_metadata despues de generar. Se pagan los de entrada y los de salida."
+  },
+  {
+    "topic_id": "calendario",
+    "keywords": [
+      "calendario",
+      "fechas",
+      "plazo",
+      "cuando"
+    ],
+    "question": "¿Donde veo las fechas del sprint?",
+    "answer": "En el calendario del campus. Cada sprint abre el lunes y su practica se entrega antes de la siguiente live review."
+  }
+]

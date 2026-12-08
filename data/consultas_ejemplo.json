@@ -1,0 +1,22 @@
+[
+  {
+    "nombre": "Ana Garcia",
+    "email": "ana.garcia@ejemplo.com",
+    "mensaje": "No entiendo cuando es la live review del Sprint 5 ni como se entrega la practica."
+  },
+  {
+    "nombre": "Luis Perez",
+    "email": "luis@ejemplo.com",
+    "mensaje": "Mi GEMINI_API_KEY no funciona en el proyecto, me da un error de autenticacion. ¿Que reviso?"
+  },
+  {
+    "nombre": "",
+    "email": "esto-no-es-un-email",
+    "mensaje": "ayuda"
+  },
+  {
+    "nombre": "Eva Ruiz",
+    "email": "eva.ruiz@ejemplo.com",
+    "mensaje": "Queria pedir un cambio de intake para el mes que viene, ¿con quien tengo que hablar?"
+  }
+]
