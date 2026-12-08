@@ -31,7 +31,9 @@ Pregunta actual del alumno:
 def build_clasificacion_prompt(mensaje):
     """TODO 2: ROLE_CLASIFICADOR, TASK_CLASIFICAR y el mensaje al final,
     precedido de la linea "Mensaje:". Solo ensambla strings."""
-    raise NotImplementedError("Implementa build_clasificacion_prompt en prompts.py")
+
+    return f"{ROLE_CLASIFICADOR}\n\n{TASK_CLASIFICAR}\n\nMensaje:\n{mensaje}"
+    # raise NotImplementedError("Implementa build_clasificacion_prompt en prompts.py")
 
 
 def build_perfil_block(profile):

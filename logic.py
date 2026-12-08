@@ -36,7 +36,31 @@ def parsear_clasificacion(raw):
     Rechaza: JSON mal formado, que no sea un objeto, que falten claves
     (category, priority, summary), y valores fuera de CATEGORIAS / PRIORIDADES.
     """
-    raise NotImplementedError("Implementa parsear_clasificacion en logic.py")
+    
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"JSON mal formado: {e.msg}")
+    
+    # Verificar que sea un objeto
+    if not isinstance(data, dict):
+        raise ValueError("La salida no es un objeto JSON válido.")
+
+    # Verificar claves requeridas
+    required_keys = {"category", "priority", "summary"}
+    if not required_keys.issubset(data.keys()):
+        missing = required_keys - data.keys()
+        raise ValueError(f"Faltan claves requeridas: {', '.join(missing)}")
+
+    # Verificar valores válidos
+    if data["category"] not in CATEGORIAS:
+        raise ValueError(f"Category inválida: {data['category']}")
+    if data["priority"] not in PRIORIDADES:
+        raise ValueError(f"Priority inválida: {data['priority']}")
+
+    return data
+    
+    #raise NotImplementedError("Implementa parsear_clasificacion en logic.py")
 
 
 def clasificar_consulta(datos):
@@ -52,7 +76,28 @@ def clasificar_consulta(datos):
     Si parsear_clasificacion lanza ValueError, devuelve
     respuesta_error("Salida del modelo invalida", [str(e)]).
     """
-    raise NotImplementedError("Implementa clasificar_consulta en logic.py")
+
+    errores = validar_consulta(datos)
+
+    if errores:
+        return respuesta_error("Consulta invalida", errores) 
+    else:      
+        # construimos el prompt
+        prompt = build_clasificacion_prompt(datos["mensaje"])
+        
+        # llamamos al modelo
+        raw = llamar_gemini_json(prompt) 
+
+        # parseamos la salida (capturamos el valueeror)
+        try:
+            data = parsear_clasificacion(raw)
+
+        except ValueError as e:
+            return respuesta_error("Salida del modelo invalida", [str(e)])  
+
+        return respuesta_ok("Clasificacion completada", data)
+    
+    #raise NotImplementedError("Implementa clasificar_consulta en logic.py")
 
 
 # ── FASE 2 ──────────────────────────────────────────────────────────────────
