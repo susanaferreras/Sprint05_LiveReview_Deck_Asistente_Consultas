@@ -48,11 +48,11 @@ Sin \`.env\`, \`gemini_auth.py\` te pedira la clave con \`getpass\` al ejecutar.
 
 ### Fase 1 - Validacion y clasificacion
 
-- [ ] 1. \`validators.py\` -> \`validar_consulta()\`
-- [ ] 2. \`prompts.py\` -> \`build_clasificacion_prompt()\`
-- [ ] 3. \`logic.py\` -> \`parsear_clasificacion()\`
-- [ ] 4. \`logic.py\` -> \`clasificar_consulta()\`
-- [ ] 5. \`python main.py\` -> la demo 1 muestra [OK] / [ERROR], no [PENDIENTE]
+- [X] 1. \`validators.py\` -> \`validar_consulta()\`
+- [X] 2. \`prompts.py\` -> \`build_clasificacion_prompt()\`
+- [X] 3. \`logic.py\` -> \`parsear_clasificacion()\`
+- [X] 4. \`logic.py\` -> \`clasificar_consulta()\`
+- [X] 5. \`python main.py\` -> la demo 1 muestra [OK] / [ERROR], no [PENDIENTE]
 
 ### Fase 2 - Chat con contexto
 
