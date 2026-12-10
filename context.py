@@ -21,4 +21,42 @@ def seleccionar_faq(faq, consulta, max_entradas=MAX_ENTRADAS_FAQ):
 
     NO metas el FAQ entero en el prompt: de eso va este ejercicio.
     """
-    raise NotImplementedError("Implementa seleccionar_faq en context.py")
+    # si no hay faq o consulta, salimos con lista vacía
+    if not faq or not consulta:
+        return []
+
+    # trabajamos con la consulta en minúsculas e inicializamos la lista de puntuacion
+    consulta_lower = consulta.lower()
+    puntuacion = []
+
+    # recorremos las faq para puntuarlas y anotar las que han obtenido puntos
+    for entrada in faq:
+        puntos_faq = 0
+
+        # sumamos +2 por cada keyword que aparezca en la consulta
+        for kw in entrada.get("keywords", []):
+            if kw.lower() in consulta_lower:
+                puntos_faq += 2
+
+        # sumamos +3 si el topic_id aparece en la consulta
+        topic_id = entrada.get("topic_id", "").lower()
+        if topic_id and topic_id in consulta_lower:
+            puntos_faq += 3
+
+        # Solo entran las entradas con más de 0 puntos (puntos, entrada)
+        if puntos_faq > 0:
+            puntuacion.append((puntos_faq, entrada))
+
+    # si no hay ninguna entrada con puntos, devolvemos lista vacía
+    if not puntuacion:
+        return []
+    
+    # Ordenamos las puntuadas de más a menos puntos (reverse=True)
+    puntuacion.sort(key=lambda x: x[0], reverse=True)
+
+    entradas_seleccionadas = [entrada for _, entrada in puntuacion[:max_entradas]]
+
+    # Devolver solo los diccionarios de entrada, limitados a max_entradas
+    return entradas_seleccionadas
+
+    #raise NotImplementedError("Implementa seleccionar_faq en context.py")

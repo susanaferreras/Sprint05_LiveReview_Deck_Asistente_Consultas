@@ -56,11 +56,11 @@ Sin \`.env\`, \`gemini_auth.py\` te pedira la clave con \`getpass\` al ejecutar.
 
 ### Fase 2 - Chat con contexto
 
-- [ ] 6. \`context.py\` -> \`seleccionar_faq()\`
-- [ ] 7. \`prompts.py\` -> \`build_perfil_block\`, \`build_faq_block\`, \`build_historial_block\`, \`build_chat_prompt\`
-- [ ] 8. \`state.py\` -> \`append_user\`, \`append_model\`, \`ultimos_n\`
-- [ ] 9. \`logic.py\` -> \`responder_chat()\`
-- [ ] 10. \`python main.py\` -> demo 2 completa, con metricas y memoria del nombre
+- [X] 6. \`context.py\` -> \`seleccionar_faq()\`
+- [X] 7. \`prompts.py\` -> \`build_perfil_block\`, \`build_faq_block\`, \`build_historial_block\`, \`build_chat_prompt\`
+- [X] 8. \`state.py\` -> \`append_user\`, \`append_model\`, \`ultimos_n\`
+- [X] 9. \`logic.py\` -> \`responder_chat()\`
+- [X] 10. \`python main.py\` -> demo 2 completa, con metricas y memoria del nombre
 
 ### Ficheros que NO hay que modificar
 

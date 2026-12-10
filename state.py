@@ -14,12 +14,17 @@ def inicializar_estado(user_profile=None):
 
 def append_user(state, texto):
     """TODO 8a: anade {"role": "user", "text": texto.strip()} a messages."""
-    raise NotImplementedError("Implementa append_user en state.py")
+    
+    state["messages"].append({"role": "user", "text": texto.strip()})
+
+    #raise NotImplementedError("Implementa append_user en state.py")
 
 
 def append_model(state, texto):
     """TODO 8b: anade {"role": "model", "text": texto.strip()} a messages."""
-    raise NotImplementedError("Implementa append_model en state.py")
+
+    state["messages"].append({"role": "model", "text": texto.strip()})
+    #raise NotImplementedError("Implementa append_model en state.py")
 
 
 def ultimos_n(state, n=WINDOW):
@@ -27,4 +32,9 @@ def ultimos_n(state, n=WINDOW):
 
     Cuidado con messages[-0:], que devuelve la lista entera.
     """
-    raise NotImplementedError("Implementa ultimos_n en state.py")
+    if n <= 0:
+        return []
+
+    return state["messages"][-n:]
+
+    #raise NotImplementedError("Implementa ultimos_n en state.py")
